@@ -1,4 +1,5 @@
 const mysql = require('mysql2');
+
 const connection = mysql.createConnection({
     host:'localhost',
     port: 3306,
@@ -12,7 +13,7 @@ connection.connect(err=>{
         console.log("Error in connection.",err);
         return;
     }else{
-        console.log('✅ Connected to MySQL database.');
+        console.log('✅ Connected to MySQL database server.');
     }
 
 });

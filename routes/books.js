@@ -3,6 +3,50 @@ const express = require('express');
 const router = express.Router();
 const db = require('../db');
 
+/**
+ * @swagger
+ * components:
+ *   schemas:
+ *     Book:
+ *       type: object
+ *       required:
+ *         - title
+ *         - author
+ *         - year
+ *       properties:
+ *         id:
+ *           type: integer
+ *           description: Auto-generated ID
+ *         title:
+ *           type: string
+ *         author:
+ *           type: string
+ *         year:
+ *           type: integer
+ *       example:
+ *         id: 1
+ *         title: Clean Code
+ *         author: Robert C. Martin
+ *         year: 2008
+ */
+
+/**
+ * @swagger
+ * /api/books:
+ *   get:
+ *     summary: Get all books
+ *     tags: [Books]
+ *     responses:
+ *       200:
+ *         description: List of all books
+ *         content:
+ *           application/json:
+ *             schema:
+ *               type: array
+ *               items:
+ *                 $ref: '#/components/schemas/Book'
+ */
+
 // Get all books
 router.get('/', (req, res) => {
     db.query('SELECT * FROM books', (err, results) => {
@@ -22,6 +66,24 @@ router.get('/:id', (req, res) => {
       res.json(result[0]);
     });
   });
+
+  /**
+ * @swagger
+ * /api/books:
+ *   post:
+ *     summary: Add a new book
+ *     tags: [Books]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/Book'
+ *     responses:
+ *       201:
+ *         description: Book created successfully
+ */
+
   
   // Add new book
   router.post('/', (req, res) => {
